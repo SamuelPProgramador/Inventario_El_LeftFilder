@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Inventario El LeftFilder{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">LF</div>
+            <div>
+                <h2>EL LEFTFIELDER</h2>
+                <span>Control de inventario</span>
+            </div>
+        </div>
+
+        <div class="menu-title">GENERAL</div>
+
+        <nav>
+            <a href="/" class="active">▦ Dashboard</a>
+            <a href="{{ url_for('productos.listar') }}">▤ Productos</a>
+            <a href="{{ url_for('inventario.inicial') }}">▣ Inventario inicial</a>
+            <a href="{{ url_for('compras.listar') }}">＋ Compras</a>
+            <a href="#">↔ Movimientos</a>
+        </nav>
+
+        <div class="menu-title">ANÁLISIS</div>
+
+        <nav>
+            <a href="#">▥ Reportes</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>EL LEFTFIELDER</span>
+            <small>Inventory System v1.0</small>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h3>{% block page_title %}Dashboard{% endblock %}</h3>
+                <span>Administración del negocio</span>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">LF</div>
+                <span>Administrador</span>
+            </div>
+        </header>
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

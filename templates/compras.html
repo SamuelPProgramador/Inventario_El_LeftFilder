@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Compras | El LeftFilder{% endblock %}
+{% block page_title %}Compras{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <h1>Historial de compras</h1>
+        <p>Control de adquisiciones y reposición de mercancía.</p>
+    </div>
+
+    <a href="{{ url_for('compras.nueva') }}" class="btn-primary">
+        + Registrar compra
+    </a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="table-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Compra #</th>
+                <th>Fecha</th>
+                <th>Proveedor</th>
+                <th>Productos</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for c in compras %}
+            <tr>
+                <td><strong>#{{ c.id }}</strong></td>
+                <td>{{ c.fecha }}</td>
+                <td>{{ c.proveedor or 'No especificado' }}</td>
+                <td>{{ c.cantidad_productos }}</td>
+                <td>
+                    <strong>RD$ {{ "{:,.2f}".format(c.total) }}</strong>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty">
+                    Todavía no hay compras registradas.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

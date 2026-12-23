@@ -1,0 +1,88 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | El LeftFilder{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <h1>Bienvenido a El LeftFilder ⚾</h1>
+        <p>Control y administración de mercancías.</p>
+    </div>
+
+    <div class="date-label">Panel de control</div>
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <span>Productos registrados</span>
+        <h2>{{ resumen.total_productos }}</h2>
+        <small>Productos en catálogo</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Unidades disponibles</span>
+        <h2>{{ "%.2f"|format(resumen.total_unidades) }}</h2>
+        <small>Existencias actuales</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Valor del inventario</span>
+        <h2>RD$ {{ "{:,.2f}".format(resumen.valor_inventario) }}</h2>
+        <small>Valor a precio de compra</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Valor de venta potencial</span>
+        <h2>RD$ {{ "{:,.2f}".format(resumen.valor_venta) }}</h2>
+        <small>Si vendes toda la mercancía</small>
+    </div>
+
+</div>
+
+
+<div class="section-heading">
+    <h2>Accesos rápidos</h2>
+    <p>Gestiona las operaciones de tu inventario.</p>
+</div>
+
+<div class="quick-grid">
+
+    <div class="quick-card">
+        <div class="quick-icon">📦</div>
+        <h3>Productos</h3>
+        <p>Registra las cervezas, licores y demás mercancías.</p>
+    </div>
+
+    <div class="quick-card">
+        <div class="quick-icon">📋</div>
+        <h3>Inventario inicial</h3>
+        <p>Registra las existencias con las que comienza el negocio.</p>
+    </div>
+
+    <div class="quick-card">
+        <div class="quick-icon">🛒</div>
+        <h3>Nueva compra</h3>
+        <p>Registra las nuevas compras de mercancía.</p>
+    </div>
+
+    <div class="quick-card">
+        <div class="quick-icon">📊</div>
+        <h3>Reportes</h3>
+        <p>Consulta el valor y los movimientos del inventario.</p>
+    </div>
+
+</div>
+
+<div class="notice">
+    <strong>Inventario pendiente</strong>
+    <p>Registra tu inventario inicial para comenzar a controlar
+       las existencias de El LeftFilder.</p>
+</div>
+
+{% endblock %}

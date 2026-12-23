@@ -1,0 +1,106 @@
+
+{% extends "base.html" %}
+
+{% block title %}Inventario inicial | El LeftFilder{% endblock %}
+{% block page_title %}Inventario inicial{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <h1>Inventario inicial</h1>
+        <p>Registra las cantidades físicas de tu mercancía.</p>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="notice">
+    <strong>Importante</strong>
+    <p>Introduce la cantidad real que tienes físicamente.
+       Los productos ya registrados en una apertura no pueden
+       volver a registrarse aquí.</p>
+</div>
+
+<div class="table-container">
+
+    <form method="POST">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Costo unitario</th>
+                    <th>Cantidad física</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for p in productos %}
+                <tr>
+                    <td>
+                        <strong>{{ p.nombre }}</strong>
+                        <br>
+                        <small>{{ p.presentacion or '' }}</small>
+                    </td>
+
+                    <td>{{ p.categoria }}</td>
+
+                    <td>
+                        RD$ {{ "%.2f"|format(p.costo_unitario) }}
+                    </td>
+
+                    <td>
+                        {% if p.inventario_registrado %}
+                            {{ p.existencia }}
+                        {% else %}
+                            <input
+                                type="number"
+                                name="cantidad_{{ p.id }}"
+                                min="0"
+                                step="0.01"
+                                value="0"
+                                class="quantity-input"
+                            >
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if p.inventario_registrado %}
+                            <span class="status-done">Registrado</span>
+                        {% else %}
+                            <span class="status-pending">Pendiente</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">
+                        Primero debes registrar productos.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% if productos %}
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                Guardar inventario inicial
+            </button>
+        </div>
+        {% endif %}
+
+    </form>
+
+</div>
+
+{% endblock %}

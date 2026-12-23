@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Productos | El LeftFilder{% endblock %}
+{% block page_title %}Productos{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <h1>Catálogo de productos</h1>
+        <p>Administra las mercancías de tu negocio.</p>
+    </div>
+
+    <a href="{{ url_for('productos.nuevo') }}"
+       class="btn-primary">
+        + Nuevo producto
+    </a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<div class="table-container">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Presentación</th>
+                <th>Costo</th>
+                <th>Precio venta</th>
+                <th>Existencia</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in productos %}
+            <tr>
+                <td><strong>{{ p.nombre }}</strong></td>
+                <td>{{ p.categoria }}</td>
+                <td>{{ p.presentacion or '-' }}</td>
+                <td>RD$ {{ "%.2f"|format(p.costo_unitario) }}</td>
+                <td>RD$ {{ "%.2f"|format(p.precio_venta) }}</td>
+                <td>{{ p.existencia }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty">
+                    No hay productos registrados.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
