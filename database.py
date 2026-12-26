@@ -96,6 +96,35 @@ def init_db():
         )
     """)
 
+        # Encabezado de conteos físicos
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS conteos_fisicos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            motivo TEXT NOT NULL,
+            total_productos INTEGER NOT NULL DEFAULT 0,
+            total_ajustes INTEGER NOT NULL DEFAULT 0,
+            fecha DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    # Detalle de cada conteo físico
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS detalle_conteos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            conteo_id INTEGER NOT NULL,
+            producto_id INTEGER NOT NULL,
+            existencia_sistema REAL NOT NULL,
+            cantidad_fisica REAL NOT NULL,
+            diferencia REAL NOT NULL,
+            costo_unitario REAL NOT NULL DEFAULT 0,
+
+            FOREIGN KEY (conteo_id)
+                REFERENCES conteos_fisicos(id),
+
+            FOREIGN KEY (producto_id)
+                REFERENCES productos(id)
+        )
+    """)
 
     # Categorías iniciales
     categorias = [

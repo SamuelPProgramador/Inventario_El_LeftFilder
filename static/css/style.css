@@ -435,3 +435,186 @@ th {
     font-size: 14px;
     resize: vertical;
 }
+
+
+/* =========================================
+   CONTEO FÍSICO - EL LEFTFIELDER
+========================================= */
+
+.conteo-header {
+    margin-bottom: 24px;
+}
+
+.conteo-header h2 {
+    font-size: 23px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.conteo-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.conteo-motivo {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+}
+
+.conteo-motivo label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.conteo-motivo input {
+    width: 100%;
+    max-width: 450px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+.conteo-motivo input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.conteo-info {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 15px 18px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border-left: 4px solid #2563eb;
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.tabla-conteo {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+.tabla-conteo thead {
+    background: #f8fafc;
+}
+
+.tabla-conteo th {
+    padding: 15px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #64748b;
+    font-weight: 700;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabla-conteo td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+    font-size: 14px;
+}
+
+.tabla-conteo tbody tr:hover {
+    background: #f8fafc;
+}
+
+.tabla-conteo td small {
+    color: #94a3b8;
+}
+
+.tabla-conteo .cantidad-fisica {
+    width: 110px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    text-align: center;
+    outline: none;
+}
+
+.tabla-conteo .cantidad-fisica:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.tabla-conteo .diferencia {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.conteo-acciones {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.btn-conteo {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-conteo:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.alert {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+@media (max-width: 768px) {
+    .conteo-header h2 {
+        font-size: 20px;
+    }
+
+    .conteo-motivo {
+        padding: 15px;
+    }
+
+    .conteo-acciones {
+        justify-content: stretch;
+    }
+
+    .btn-conteo {
+        width: 100%;
+    }
+}
